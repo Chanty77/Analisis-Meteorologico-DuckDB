@@ -32,6 +32,7 @@ def descargar_datos_climaticos():
     df["ubicacion"] = "Buenos Aires"
 
     ruta = Path(__file__).resolve().parents[1] / "data" / "clima_buenos_aires.csv"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(ruta, index=False, encoding="utf-8")
 
     print(f"Datos descargados correctamente: {len(df)} registros.")
